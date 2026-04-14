@@ -35,6 +35,13 @@
   src: url('/src/assets/fonts/poppins-v24-latin-700.woff2') format('woff2'); /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
 }
 
+/* CUSTOM PROPS */
+:root {
+  --fw-400: 400;
+  --fw-500: 500;
+  --fw-600: 600;
+  --fw-700: 700;
+}
 
 /* RESET STYLES */
 *,
@@ -46,6 +53,34 @@
   margin: 0;
 }
 
+img, svg {
+  max-width: 100%;
+  display: block;
+}
+
 body {
   font-family: 'Poppins';
+  min-height: 100vh;
+  background-color: hsl(197, 71%, 73%);
+  display: grid;
+  place-items: center;
+}
+
+.app {
+  outline: 2px solid red;
+}
+
+.title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  font-weight: var(--fw-700);
+  word-spacing: 6px;
+  line-height: 1.1;
+}
+
+.title__icon {
+  width: 3rem;
+  aspect-ratio: 1/1;
 }
