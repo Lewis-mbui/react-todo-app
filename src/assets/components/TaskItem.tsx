@@ -3,12 +3,12 @@ import TaskEditForm from "./TaskEditForm";
 
 interface Props {
   title: string;
-  id: number | string;
+  id: string;
   isEditing: boolean;
-  onEdit: (id: number | string) => void;
-  onDone: (task: string, id: string | number) => void;
+  onEdit: (id: string) => void;
+  onDone: (task: string, id: string) => void;
   isCompleted: boolean;
-  onToggle: (id: number | string) => void;
+  onToggle: (id: string) => void;
   onCancel: () => void;
 }
 

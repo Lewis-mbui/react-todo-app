@@ -3,10 +3,10 @@ import TaskItem from "./TaskItem";
 
 interface Props {
   tasks: Task[];
-  onDone: (task: string, id: string | number) => void;
-  editingId: string | number;
-  onEdit: (id: number | string) => void;
-  onToggle: (id: number | string) => void;
+  onDone: (task: string, id: string) => void;
+  editingId: string;
+  onEdit: (id: string) => void;
+  onToggle: (id: string) => void;
   onCancel: () => void;
 }
 

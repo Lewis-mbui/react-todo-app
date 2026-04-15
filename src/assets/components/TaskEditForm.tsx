@@ -2,8 +2,8 @@ import { useState } from "react";
 
 interface Props {
   inputVal: string;
-  id: string | number;
-  onDone: (task: string, id: string | number) => void;
+  id: string;
+  onDone: (task: string, id: string) => void;
   onCancel: () => void;
 }
 

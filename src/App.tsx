@@ -8,7 +8,7 @@ import TaskEntryForm from "./assets/components/TaskEntryForm";
 import TasksList from "./assets/components/TasksList";
 
 export interface Task {
-  id: number | string;
+  id: string;
   title: string;
   completed: boolean;
 }
@@ -19,7 +19,7 @@ function App() {
   const tasksKey = "TASKS_KEY";
   const [tasks, setTasks] = useState<Task[]>([]);
   const [currentFilter, setCurrentFilter] = useState<Filter>("all");
-  const [editingId, setEditingId] = useState<number | string>(-1);
+  const [editingId, setEditingId] = useState("");
 
   const visibleTasks = getVisibleTasks(currentFilter);
 
@@ -35,17 +35,17 @@ function App() {
     if (tasks === null) {
       setTasks([
         {
-          id: 1,
+          id: "bweiwxfbj",
           title: "Buy groceries",
           completed: false,
         },
         {
-          id: 2,
+          id: "eb4krxxnc",
           title: "Finish project report",
           completed: true,
         },
         {
-          id: 3,
+          id: "km1o1vgq3",
           title: "Call the bank",
           completed: false,
         },
@@ -87,21 +87,21 @@ function App() {
     saveTasks(updatedTasks);
   }
 
-  function editTask(newVal: string, id: number | string) {
+  function editTask(newVal: string, id: string) {
     const updatedTasks = tasks.map((t) => {
       return t.id !== id ? t : { ...t, title: newVal };
     });
     setTasks(updatedTasks);
     saveTasks(updatedTasks);
-    setEditingId(-1);
+    setEditingId("");
   }
 
-  const handleEdit = (id: string | number) => {
+  const handleEdit = (id: string) => {
     setEditingId(id);
   };
 
   const handleCancel = () => {
-    setEditingId(-1);
+    setEditingId("");
   };
 
   const toggleTask = (id: string | number) => {

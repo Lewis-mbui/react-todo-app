@@ -2,10 +2,10 @@ import { useEffect, useRef } from "react";
 
 interface Props {
   taskTitle: string;
-  id: number | string;
-  onEdit: (id: number | string) => void;
+  id: string;
+  onEdit: (id: string) => void;
   isCompleted: boolean;
-  onToggle: (id: number | string) => void;
+  onToggle: (id: string) => void;
 }
 
 const TaskDisplay = ({
@@ -25,14 +25,10 @@ const TaskDisplay = ({
     }
   }, [isCompleted]);
 
-  const handleClick = () => {
-    onToggle(id);
-  };
-
   return (
     <div className="task-display">
       <input
-        onClick={handleClick}
+        onClick={() => onToggle(id)}
         ref={checkboxRef}
         type="checkbox"
         id={`checkbox-${id}`}
