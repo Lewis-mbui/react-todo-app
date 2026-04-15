@@ -68,14 +68,19 @@ body {
   min-height: 100vh;
   background-color: hsl(197, 71%, 73%);
   display: grid;
-  place-items: center;
-  padding: .8rem;
+  align-items: center;
+  /* place-items: center; */
+  padding: 1rem;
 }
 
 .app {
-  outline: 2px solid red;
+  /* outline: 2px solid red; */
   background-color: seashell;
   padding: 1rem .8rem;
+  border-radius: .75rem;
+  box-shadow: 0 0 1rem rgba(0, 0, 0, .25);
+  max-width: 500px;
+  margin: 0 auto;
 }
 
 .title {
