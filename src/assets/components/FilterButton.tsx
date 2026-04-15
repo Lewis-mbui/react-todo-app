@@ -1,12 +1,18 @@
+import type { Filter } from "../../App";
+
 interface Props {
-  filter: string;
+  filter: Filter;
   text: string;
   active: boolean;
+  onClick: (filter: Filter) => void;
 }
 
-const FilterButton = ({ filter, text, active }: Props) => {
+const FilterButton = ({ filter, text, active, onClick }: Props) => {
   return (
-    <button className={`filter-button ${active ? "active" : ""}`}>
+    <button
+      onClick={() => onClick(filter)}
+      className={`filter-button ${active ? "active" : ""}`}
+    >
       {text}
     </button>
   );

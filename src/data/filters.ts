@@ -1,5 +1,5 @@
 interface Filter {
-  val: string;
+  val: "all" | "pending" | "completed";
   title: string;
 }
 

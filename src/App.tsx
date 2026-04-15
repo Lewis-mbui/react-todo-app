@@ -12,9 +12,20 @@ interface Task {
   completed: boolean;
 }
 
+export type Filter = "all" | "pending" | "completed";
+
 function App() {
   const tasksKey = "TASKS_KEY";
   const [tasks, setTasks] = useState<Task[]>([]);
+  const [currentFilter, setCurrentFilter] = useState<Filter>("all");
+  const visibleTasks = getVisibleTasks(currentFilter);
+
+  function getVisibleTasks(filter: "all" | "pending" | "completed") {
+    if (filter === "all") return tasks;
+    if (filter === "pending") return tasks.filter((task) => !task.completed);
+    if (filter === "completed") return tasks.filter((task) => task.completed);
+    return [];
+  }
 
   useEffect(() => {
     const tasks = loadTasks();
@@ -43,7 +54,9 @@ function App() {
     return prev + (todo.completed ? 0 : 1);
   }, 0);
 
-  const currentfilter = "all";
+  function changeFilter(filter: Filter) {
+    setCurrentFilter(filter);
+  }
 
   function saveTasks(tasks: Task[]) {
     localStorage.setItem(tasksKey, JSON.stringify(tasks));
@@ -91,14 +104,15 @@ function App() {
               key={filter.val}
               text={filter.title}
               filter={filter.val}
-              active={currentfilter === filter.val}
+              active={currentFilter === filter.val}
+              onClick={changeFilter}
             />
           ))}
         </div>
         <button className="clear-button">Clear All</button>
       </div>
       <ul className="tasks-list">
-        {tasks.map((task) => {
+        {visibleTasks.map((task) => {
           return <TaskItem key={task.id} title={task.title} id={task.id} />;
         })}
       </ul>
