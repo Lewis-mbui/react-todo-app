@@ -6,9 +6,10 @@ interface Props {
   onDone: (task: string, id: string | number) => void;
   editingId: string | number;
   onEdit: (id: number | string) => void;
+  onToggle: (id: number | string) => void;
 }
 
-const TasksList = ({ tasks, onDone, onEdit, editingId }: Props) => {
+const TasksList = ({ tasks, onDone, onEdit, editingId, onToggle }: Props) => {
   return (
     <ul className="tasks-list">
       {tasks.map((task) => {
@@ -20,6 +21,8 @@ const TasksList = ({ tasks, onDone, onEdit, editingId }: Props) => {
             title={task.title}
             id={task.id}
             onDone={onDone}
+            isCompleted={task.completed}
+            onToggle={onToggle}
           />
         );
       })}

@@ -19,7 +19,7 @@ const TaskEditForm = ({ inputVal, id, onDone }: Props) => {
     setTaskValue(value);
   };
 
-  console.log(taskValue);
+  // console.log(taskValue);
 
   return (
     <form onSubmit={handleSubmit} className="task-edit-form">

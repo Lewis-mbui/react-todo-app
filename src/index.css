@@ -221,6 +221,10 @@ body {
   cursor: pointer;
 }
 
+.task-display label.completed {
+  text-decoration: line-through;
+}
+
 .task-display__actions {
   margin-left: auto;
   display: flex;

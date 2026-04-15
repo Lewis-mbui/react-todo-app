@@ -1,19 +1,55 @@
+import { useEffect, useRef } from "react";
+
 interface Props {
   taskTitle: string;
   id: number | string;
   onEdit: (id: number | string) => void;
+  isCompleted: boolean;
+  onToggle: (id: number | string) => void;
 }
 
-const TaskDisplay = ({ taskTitle, id, onEdit }: Props) => {
+const TaskDisplay = ({
+  taskTitle,
+  id,
+  onEdit,
+  isCompleted,
+  onToggle,
+}: Props) => {
+  const checkboxRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    if (checkboxRef.current !== null) {
+      const checkBox = checkboxRef.current;
+      if (isCompleted) checkBox.checked = true;
+      else checkBox.checked = false;
+    }
+  }, [isCompleted]);
+
+  const handleClick = () => {
+    onToggle(id);
+  };
+
   return (
     <div className="task-display">
-      <input type="checkbox" id={`checkbox-${id}`} />
-      <label htmlFor={`checkbox-${id}`}>{taskTitle}</label>
+      <input
+        onClick={handleClick}
+        ref={checkboxRef}
+        type="checkbox"
+        id={`checkbox-${id}`}
+      />
+      <label
+        className={`${isCompleted ? "completed" : ""}`}
+        htmlFor={`checkbox-${id}`}
+      >
+        {taskTitle}
+      </label>
       <div className="task-display__actions">
         <button onClick={() => onEdit(id)} className="task-display__btn">
-          <svg className="task-display__icon">
-            <use href="/icons.svg#pen-solid-full"></use>
-          </svg>
+          {!isCompleted && (
+            <svg className="task-display__icon">
+              <use href="/icons.svg#pen-solid-full"></use>
+            </svg>
+          )}
         </button>
         <button className="task-display__btn">
           <svg className="task-display__icon">

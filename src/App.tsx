@@ -1,10 +1,10 @@
 import { useEffect, useState } from "react";
-import FilterButton from "./assets/components/FilterButton";
-import TaskEntryForm from "./assets/components/TaskEntryForm";
-import TaskItem from "./assets/components/TaskItem";
 
 import filters from "./data/filters";
 import generateId from "./utils/generate-id";
+
+import FilterButton from "./assets/components/FilterButton";
+import TaskEntryForm from "./assets/components/TaskEntryForm";
 import TasksList from "./assets/components/TasksList";
 
 export interface Task {
@@ -100,6 +100,14 @@ function App() {
     setEditingId(id);
   };
 
+  const toggleTask = (id: string | number) => {
+    const updatedTasks = tasks.map((t) => {
+      return t.id !== id ? t : { ...t, completed: !t.completed };
+    });
+    setTasks(updatedTasks);
+    saveTasks(updatedTasks);
+  };
+
   return (
     <main className="app">
       <h1 className="title">
@@ -132,6 +140,7 @@ function App() {
         tasks={visibleTasks}
         onDone={editTask}
         onEdit={handleEdit}
+        onToggle={toggleTask}
       />
     </main>
   );
