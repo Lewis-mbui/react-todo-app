@@ -1,17 +1,19 @@
+import { useState } from "react";
 import FilterButton from "./assets/components/FilterButton";
 import TaskEntryForm from "./assets/components/TaskEntryForm";
 import TaskItem from "./assets/components/TaskItem";
 
 import filters from "./data/filters";
+import generateId from "./utils/generate-id";
 
 interface Task {
-  id: number;
+  id: number | string;
   title: string;
   completed: boolean;
 }
 
 function App() {
-  const tasks: Task[] = [
+  const [tasks, setTasks] = useState<Task[]>([
     {
       id: 1,
       title: "Buy groceries",
@@ -27,13 +29,24 @@ function App() {
       title: "Call the bank",
       completed: false,
     },
-  ];
+  ]);
 
   const pendingCount = tasks.reduce((prev, todo) => {
     return prev + (todo.completed ? 0 : 1);
   }, 0);
 
   const currentfilter = "all";
+
+  const addTask = (val: string) => {
+    setTasks([
+      ...tasks,
+      {
+        id: generateId(),
+        title: val,
+        completed: false,
+      },
+    ]);
+  };
 
   return (
     <main className="app">
@@ -43,7 +56,7 @@ function App() {
         </svg>
         ToDo List
       </h1>
-      <TaskEntryForm />
+      <TaskEntryForm onAddTask={addTask} />
       <p className="info">
         You have <span className="pending-count">{pendingCount}</span> task(s)
         to complete

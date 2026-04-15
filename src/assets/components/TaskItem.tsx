@@ -3,7 +3,7 @@ import TaskEditForm from "./TaskEditForm";
 
 interface Props {
   title: string;
-  id: number;
+  id: number | string;
 }
 
 const TaskItem = ({ title, id }: Props) => {

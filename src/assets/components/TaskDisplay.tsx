@@ -1,6 +1,6 @@
 interface Props {
   taskTitle: string;
-  id: number;
+  id: number | string;
 }
 
 const TaskDisplay = ({ taskTitle, id }: Props) => {
