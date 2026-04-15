@@ -1,16 +1,17 @@
 import FilterButton from "./assets/components/FilterButton";
-import TaskForm from "./assets/components/TaskForm";
+import TaskEntryForm from "./assets/components/TaskEntryForm";
+import TaskItem from "./assets/components/TaskItem";
 
 import filters from "./data/filters";
 
-interface Todo {
+interface Task {
   id: number;
   title: string;
   completed: boolean;
 }
 
 function App() {
-  const todos: Todo[] = [
+  const tasks: Task[] = [
     {
       id: 1,
       title: "Buy groceries",
@@ -28,7 +29,7 @@ function App() {
     },
   ];
 
-  const pendingCount = todos.reduce((prev, todo) => {
+  const pendingCount = tasks.reduce((prev, todo) => {
     return prev + (todo.completed ? 0 : 1);
   }, 0);
 
@@ -42,7 +43,7 @@ function App() {
         </svg>
         ToDo List
       </h1>
-      <TaskForm />
+      <TaskEntryForm />
       <p className="info">
         You have <span className="pending-count">{pendingCount}</span> task(s)
         to complete
@@ -60,6 +61,11 @@ function App() {
         </div>
         <button className="clear-button">Clear All</button>
       </div>
+      <ul className="tasks-list">
+        {tasks.map((task) => {
+          return <TaskItem key={task.id} title={task.title} />;
+        })}
+      </ul>
     </main>
   );
 }

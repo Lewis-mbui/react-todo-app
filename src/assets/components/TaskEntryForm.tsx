@@ -1,4 +1,4 @@
-const TaskForm = () => {
+const TaskEntryForm = () => {
   return (
     <form className="task-form">
       <input type="text" name="task" id="task" />
@@ -7,4 +7,4 @@ const TaskForm = () => {
   );
 };
 
-export default TaskForm;
+export default TaskEntryForm;
