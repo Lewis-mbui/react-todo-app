@@ -75,7 +75,7 @@ body {
 .app {
   outline: 2px solid red;
   background-color: seashell;
-  padding: 0 .8rem;
+  padding: 1rem .8rem;
 }
 
 .title {
@@ -102,7 +102,8 @@ body {
   margin-top: 1rem;
 }
 
-.task-form:focus-within {
+.task-form:focus-within,
+.task-edit-form input:focus {
   border-color: dodgerblue;
 }
 
@@ -196,9 +197,13 @@ body {
   list-style: none;
 }
 
+.tasks-list > * + * {
+  margin-top: .8rem;
+}
+
 .task-item {
   background-color: #ddd;
-  margin-top: .25rem;
+  padding: .7rem .5rem;
 }
 
 .task-display {
@@ -208,6 +213,7 @@ body {
 
 .task-display label {
   margin-left: .5rem;
+  cursor: pointer;
 }
 
 .task-display__actions {
@@ -231,6 +237,32 @@ body {
   width: .8rem;
   aspect-ratio: 1/1;
 }
+
+.task-edit-form {
+  display: flex;
+  gap: .5rem;
+}
+
+.task-edit-form input {
+  width: 100%;
+  outline: 0;
+  border: 1px solid #ccc;
+  padding: .25rem .75rem;;
+  border-radius: 5px;
+  font-size: .875rem;
+}
+
+.task-edit-btn {
+  border: none;
+  outline: 0;
+  font-size: .75rem;
+  background-color: transparent;
+  font-weight: var(--fw-500);
+}
+
+.task-edit-btn:hover,
+.task-edit-btn:focus-visible {color: dodgerblue}
+
 
 
 
