@@ -4,13 +4,15 @@ import TaskEditForm from "./TaskEditForm";
 interface Props {
   title: string;
   id: number | string;
+  isEditing: boolean;
+  onEdit: (id: number | string) => void;
 }
 
-const TaskItem = ({ title, id }: Props) => {
+const TaskItem = ({ title, id, isEditing, onEdit }: Props) => {
   return (
     <li className="task-item">
-      <TaskDisplay taskTitle={title} id={id} />
-      <TaskEditForm />
+      {!isEditing && <TaskDisplay onEdit={onEdit} taskTitle={title} id={id} />}
+      {isEditing && <TaskEditForm />}
     </li>
   );
 };

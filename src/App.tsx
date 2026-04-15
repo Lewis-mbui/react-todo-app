@@ -5,8 +5,9 @@ import TaskItem from "./assets/components/TaskItem";
 
 import filters from "./data/filters";
 import generateId from "./utils/generate-id";
+import TasksList from "./assets/components/TasksList";
 
-interface Task {
+export interface Task {
   id: number | string;
   title: string;
   completed: boolean;
@@ -20,7 +21,7 @@ function App() {
   const [currentFilter, setCurrentFilter] = useState<Filter>("all");
   const visibleTasks = getVisibleTasks(currentFilter);
 
-  function getVisibleTasks(filter: "all" | "pending" | "completed") {
+  function getVisibleTasks(filter: Filter) {
     if (filter === "all") return tasks;
     if (filter === "pending") return tasks.filter((task) => !task.completed);
     if (filter === "completed") return tasks.filter((task) => task.completed);
@@ -111,11 +112,7 @@ function App() {
         </div>
         <button className="clear-button">Clear All</button>
       </div>
-      <ul className="tasks-list">
-        {visibleTasks.map((task) => {
-          return <TaskItem key={task.id} title={task.title} id={task.id} />;
-        })}
-      </ul>
+      <TasksList tasks={visibleTasks} />
     </main>
   );
 }
