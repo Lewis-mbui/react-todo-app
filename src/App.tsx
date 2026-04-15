@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import FilterButton from "./assets/components/FilterButton";
 import TaskEntryForm from "./assets/components/TaskEntryForm";
 import TaskItem from "./assets/components/TaskItem";
@@ -13,23 +13,31 @@ interface Task {
 }
 
 function App() {
-  const [tasks, setTasks] = useState<Task[]>([
-    {
-      id: 1,
-      title: "Buy groceries",
-      completed: false,
-    },
-    {
-      id: 2,
-      title: "Finish project report",
-      completed: true,
-    },
-    {
-      id: 3,
-      title: "Call the bank",
-      completed: false,
-    },
-  ]);
+  const tasksKey = "TASKS_KEY";
+  const [tasks, setTasks] = useState<Task[]>([]);
+
+  useEffect(() => {
+    const tasks = loadTasks();
+    if (tasks === null) {
+      setTasks([
+        {
+          id: 1,
+          title: "Buy groceries",
+          completed: false,
+        },
+        {
+          id: 2,
+          title: "Finish project report",
+          completed: true,
+        },
+        {
+          id: 3,
+          title: "Call the bank",
+          completed: false,
+        },
+      ]);
+    } else setTasks(tasks);
+  }, []);
 
   const pendingCount = tasks.reduce((prev, todo) => {
     return prev + (todo.completed ? 0 : 1);
@@ -37,16 +45,31 @@ function App() {
 
   const currentfilter = "all";
 
-  const addTask = (val: string) => {
-    setTasks([
+  function saveTasks(tasks: Task[]) {
+    localStorage.setItem(tasksKey, JSON.stringify(tasks));
+  }
+
+  function loadTasks() {
+    let tasks: Task[] = [];
+
+    const str = localStorage.getItem(tasksKey);
+    if (str === null) return null;
+    tasks = JSON.parse(str) as Task[];
+    return tasks;
+  }
+
+  function addTask(val: string) {
+    const updatedTasks = [
       ...tasks,
       {
         id: generateId(),
         title: val,
         completed: false,
       },
-    ]);
-  };
+    ];
+    setTasks(updatedTasks);
+    saveTasks(updatedTasks);
+  }
 
   return (
     <main className="app">
