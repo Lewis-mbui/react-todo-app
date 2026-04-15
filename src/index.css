@@ -60,6 +60,7 @@ img, svg {
 
 button {
   cursor: pointer;
+  white-space: nowrap;
 }
 
 body {
@@ -127,6 +128,66 @@ body {
   opacity: .7;
 }
 
-.filter-button.active {
-  background-color: green;
+.info {
+  margin-top: .875rem;
 }
+
+.pending-count {
+  color: dodgerblue;
+}
+
+.todo-actions {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  margin-top: 1rem;
+}
+
+.todo-nav {
+  white-space: nowrap;
+}
+
+.clear-button, .filter-button {
+  font-size: 0.8125rem;
+  font-size: clamp(0.8125rem, -0.27840909090909083rem + 5.454545454545454vw, 1rem);
+}
+
+.filter-button {
+  background: transparent;
+  border: 0;
+  outline: 0;
+  /* outline: 1px solid blue; */
+  padding: .125em .25em;
+}
+
+.filter-button:not(:first-child) {
+  margin-left: .625rem;
+}
+
+.filter-button.active {
+  color: orangered;
+  border-bottom: 2px solid;
+}
+
+.filter-button:not(.active):hover,
+.filter-button:not(.active):focus-visible {
+  font-weight: var(--fw-600);
+}
+
+.clear-button {
+  margin-left: auto;
+  background-color: red;
+  border: 0;
+  outline: 0;
+  padding: .25em .5em;
+  border-radius: 5px;
+  color: #fff;
+}
+
+.clear-button:hover,
+.clear-button:focus-visible {
+  opacity: .7;
+}
+
+
+
