@@ -58,16 +58,23 @@ img, svg {
   display: block;
 }
 
+button {
+  cursor: pointer;
+}
+
 body {
   font-family: 'Poppins';
   min-height: 100vh;
   background-color: hsl(197, 71%, 73%);
   display: grid;
   place-items: center;
+  padding: .8rem;
 }
 
 .app {
   outline: 2px solid red;
+  background-color: seashell;
+  padding: 0 .8rem;
 }
 
 .title {
@@ -83,6 +90,41 @@ body {
 .title__icon {
   width: 3rem;
   aspect-ratio: 1/1;
+}
+
+.task-form {
+  display: flex;
+  border: 1px solid #bbb;
+  padding: .5rem;
+  background-color: #fff;
+  border-radius: 100vw;
+  margin-top: 1rem;
+}
+
+.task-form:focus-within {
+  border-color: dodgerblue;
+}
+
+.task-form input {
+  width: 100%;
+  outline: 0;
+  padding: .25rem;
+  border: 0;
+}
+
+.add-task-btn {
+  white-space: nowrap;
+  border: 0;
+  outline: 0;
+  padding: 0 .5rem;
+  border-radius: 100vw;
+  background-color: green;
+  color: white;
+}
+
+.add-task-btn:hover,
+.add-task-btn:focus-visible {
+  opacity: .7;
 }
 
 .filter-button.active {
