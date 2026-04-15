@@ -6,13 +6,14 @@ interface Props {
   id: number | string;
   isEditing: boolean;
   onEdit: (id: number | string) => void;
+  onDone: (task: string, id: string | number) => void;
 }
 
-const TaskItem = ({ title, id, isEditing, onEdit }: Props) => {
+const TaskItem = ({ title, id, isEditing, onEdit, onDone }: Props) => {
   return (
     <li className="task-item">
       {!isEditing && <TaskDisplay onEdit={onEdit} taskTitle={title} id={id} />}
-      {isEditing && <TaskEditForm />}
+      {isEditing && <TaskEditForm inputVal={title} id={id} onDone={onDone} />}
     </li>
   );
 };

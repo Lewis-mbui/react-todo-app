@@ -1,9 +1,42 @@
-const TaskEditForm = () => {
+import { useState } from "react";
+
+interface Props {
+  inputVal: string;
+  id: string | number;
+  onDone: (task: string, id: string | number) => void;
+}
+
+const TaskEditForm = ({ inputVal, id, onDone }: Props) => {
+  const [taskValue, setTaskValue] = useState(inputVal);
+
+  const handleSubmit = (e: React.SubmitEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    onDone(taskValue, id);
+  };
+
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const { value } = e.target;
+    setTaskValue(value);
+  };
+
+  console.log(taskValue);
+
   return (
-    <form className="task-edit-form">
-      <input type="text" name="" id="" />
-      <button className="task-edit-btn">Done</button>
-      <button className="task-edit-btn">Cancel</button>
+    <form onSubmit={handleSubmit} className="task-edit-form">
+      <input
+        onChange={handleChange}
+        autoFocus
+        type="text"
+        name=""
+        id=""
+        value={taskValue}
+      />
+      <button type="submit" className="task-edit-btn">
+        Done
+      </button>
+      <button type="button" className="task-edit-btn">
+        Cancel
+      </button>
     </form>
   );
 };

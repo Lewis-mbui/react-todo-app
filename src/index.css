@@ -234,8 +234,12 @@ body {
   border: 0;
 }
 
-.task-display__btn:is(:hover, :focus-visible) svg {
+.task-display__btn:first-child:is(:hover, :focus-visible) svg {
   fill: dodgerblue;
+}
+
+.task-display__btn:last-child:is(:hover, :focus-visible) svg {
+  fill: orangered;
 }
 
 .task-display__icon {

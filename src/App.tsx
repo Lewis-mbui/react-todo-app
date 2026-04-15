@@ -19,6 +19,8 @@ function App() {
   const tasksKey = "TASKS_KEY";
   const [tasks, setTasks] = useState<Task[]>([]);
   const [currentFilter, setCurrentFilter] = useState<Filter>("all");
+  const [editingId, setEditingId] = useState<number | string>(-1);
+
   const visibleTasks = getVisibleTasks(currentFilter);
 
   function getVisibleTasks(filter: Filter) {
@@ -85,6 +87,19 @@ function App() {
     saveTasks(updatedTasks);
   }
 
+  function editTask(newVal: string, id: number | string) {
+    const updatedTasks = tasks.map((t) => {
+      return t.id !== id ? t : { ...t, title: newVal };
+    });
+    setTasks(updatedTasks);
+    saveTasks(updatedTasks);
+    setEditingId(-1);
+  }
+
+  const handleEdit = (id: string | number) => {
+    setEditingId(id);
+  };
+
   return (
     <main className="app">
       <h1 className="title">
@@ -112,7 +127,12 @@ function App() {
         </div>
         <button className="clear-button">Clear All</button>
       </div>
-      <TasksList tasks={visibleTasks} />
+      <TasksList
+        editingId={editingId}
+        tasks={visibleTasks}
+        onDone={editTask}
+        onEdit={handleEdit}
+      />
     </main>
   );
 }
