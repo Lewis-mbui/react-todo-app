@@ -100,6 +100,10 @@ function App() {
     setEditingId(id);
   };
 
+  const handleCancel = () => {
+    setEditingId(-1);
+  };
+
   const toggleTask = (id: string | number) => {
     const updatedTasks = tasks.map((t) => {
       return t.id !== id ? t : { ...t, completed: !t.completed };
@@ -141,6 +145,7 @@ function App() {
         onDone={editTask}
         onEdit={handleEdit}
         onToggle={toggleTask}
+        onCancel={handleCancel}
       />
     </main>
   );

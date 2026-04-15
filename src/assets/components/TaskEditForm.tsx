@@ -4,9 +4,10 @@ interface Props {
   inputVal: string;
   id: string | number;
   onDone: (task: string, id: string | number) => void;
+  onCancel: () => void;
 }
 
-const TaskEditForm = ({ inputVal, id, onDone }: Props) => {
+const TaskEditForm = ({ inputVal, id, onDone, onCancel }: Props) => {
   const [taskValue, setTaskValue] = useState(inputVal);
 
   const handleSubmit = (e: React.SubmitEvent<HTMLFormElement>) => {
@@ -34,7 +35,11 @@ const TaskEditForm = ({ inputVal, id, onDone }: Props) => {
       <button type="submit" className="task-edit-btn">
         Done
       </button>
-      <button type="button" className="task-edit-btn">
+      <button
+        onClick={() => onCancel()}
+        type="button"
+        className="task-edit-btn"
+      >
         Cancel
       </button>
     </form>

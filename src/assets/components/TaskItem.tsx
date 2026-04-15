@@ -9,6 +9,7 @@ interface Props {
   onDone: (task: string, id: string | number) => void;
   isCompleted: boolean;
   onToggle: (id: number | string) => void;
+  onCancel: () => void;
 }
 
 const TaskItem = ({
@@ -19,6 +20,7 @@ const TaskItem = ({
   onDone,
   isCompleted,
   onToggle,
+  onCancel,
 }: Props) => {
   return (
     <li className="task-item">
@@ -31,7 +33,14 @@ const TaskItem = ({
           onToggle={onToggle}
         />
       )}
-      {isEditing && <TaskEditForm inputVal={title} id={id} onDone={onDone} />}
+      {isEditing && (
+        <TaskEditForm
+          inputVal={title}
+          id={id}
+          onDone={onDone}
+          onCancel={onCancel}
+        />
+      )}
     </li>
   );
 };
