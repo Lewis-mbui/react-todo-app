@@ -3,12 +3,13 @@ import TaskEditForm from "./TaskEditForm";
 
 interface Props {
   title: string;
+  id: number;
 }
 
-const TaskItem = ({ title }: Props) => {
+const TaskItem = ({ title, id }: Props) => {
   return (
     <li className="task-item">
-      <TaskDisplay />
+      <TaskDisplay taskTitle={title} id={id} />
       <TaskEditForm />
     </li>
   );

@@ -63,7 +63,7 @@ function App() {
       </div>
       <ul className="tasks-list">
         {tasks.map((task) => {
-          return <TaskItem key={task.id} title={task.title} />;
+          return <TaskItem key={task.id} title={task.title} id={task.id} />;
         })}
       </ul>
     </main>
