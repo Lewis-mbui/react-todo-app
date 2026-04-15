@@ -189,5 +189,49 @@ body {
   opacity: .7;
 }
 
+.tasks-list {
+  margin-top: .8rem;
+  border-top: 1px solid #ccc;
+  padding: .5rem 0;
+  list-style: none;
+}
+
+.task-item {
+  background-color: #ddd;
+  margin-top: .25rem;
+}
+
+.task-display {
+  display: flex;
+  align-items: center;
+}
+
+.task-display label {
+  margin-left: .5rem;
+}
+
+.task-display__actions {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.task-display__btn {
+  outline: 0;
+  background: transparent;
+  border: 0;
+}
+
+.task-display__btn:is(:hover, :focus-visible) svg {
+  fill: dodgerblue;
+}
+
+.task-display__icon {
+  width: .8rem;
+  aspect-ratio: 1/1;
+}
+
+
 
 

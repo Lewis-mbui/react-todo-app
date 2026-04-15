@@ -9,13 +9,13 @@ const TaskDisplay = ({ taskTitle, id }: Props) => {
       <input type="checkbox" id={`checkbox-${id}`} />
       <label htmlFor={`checkbox-${id}`}>{taskTitle}</label>
       <div className="task-display__actions">
-        <button>
-          <svg className="icon">
+        <button className="task-display__btn">
+          <svg className="task-display__icon">
             <use href="/icons.svg#pen-solid-full"></use>
           </svg>
         </button>
-        <button>
-          <svg className="icon">
+        <button className="task-display__btn">
+          <svg className="task-display__icon">
             <use href="/icons.svg#trash-solid-full"></use>
           </svg>
         </button>
