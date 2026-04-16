@@ -276,6 +276,21 @@ body {
 .task-edit-btn:hover,
 .task-edit-btn:focus-visible {color: dodgerblue}
 
+.added-message {
+  opacity: 0;
+  transform: scale(0);
+
+  font-size: .75rem;
+  color: green;
+  margin-left: 1rem;
+  transition: all 250ms ease-in-out;
+}
+
+.added-message.active {
+  opacity: 1;
+  transform: scale(1);
+}
+
 
 
 
