@@ -27,6 +27,12 @@ const TaskDisplay = ({
     }
   }, [isCompleted]);
 
+  const handleClick = () => {
+    if (confirm("Delete this task")) {
+      onDelete(id);
+    }
+  };
+
   return (
     <div className="task-display">
       <input
@@ -49,7 +55,7 @@ const TaskDisplay = ({
             </svg>
           )}
         </button>
-        <button onClick={() => onDelete(id)} className="task-display__btn">
+        <button onClick={handleClick} className="task-display__btn">
           <svg className="task-display__icon">
             <use href="/icons.svg#trash-solid-full"></use>
           </svg>
