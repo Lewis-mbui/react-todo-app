@@ -21,6 +21,9 @@ function App() {
   const [currentFilter, setCurrentFilter] = useState<Filter>("all");
   const [editingId, setEditingId] = useState("");
 
+  const pendingCount = tasks.reduce((prev, todo) => {
+    return prev + (todo.completed ? 0 : 1);
+  }, 0);
   const visibleTasks = getVisibleTasks(currentFilter);
 
   function getVisibleTasks(filter: Filter) {
@@ -52,10 +55,6 @@ function App() {
       ]);
     } else setTasks(tasks);
   }, []);
-
-  const pendingCount = tasks.reduce((prev, todo) => {
-    return prev + (todo.completed ? 0 : 1);
-  }, 0);
 
   function changeFilter(filter: Filter) {
     setCurrentFilter(filter);
@@ -112,6 +111,12 @@ function App() {
     saveTasks(updatedTasks);
   };
 
+  const deleteTask = (id: string) => {
+    const updatedTasks = tasks.filter((t) => t.id !== id);
+    setTasks(updatedTasks);
+    saveTasks(updatedTasks);
+  };
+
   return (
     <main className="app">
       <h1 className="title">
@@ -146,6 +151,7 @@ function App() {
         onEdit={handleEdit}
         onToggle={toggleTask}
         onCancel={handleCancel}
+        onDelete={deleteTask}
       />
     </main>
   );

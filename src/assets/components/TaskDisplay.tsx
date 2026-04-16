@@ -6,6 +6,7 @@ interface Props {
   onEdit: (id: string) => void;
   isCompleted: boolean;
   onToggle: (id: string) => void;
+  onDelete: (id: string) => void;
 }
 
 const TaskDisplay = ({
@@ -14,6 +15,7 @@ const TaskDisplay = ({
   onEdit,
   isCompleted,
   onToggle,
+  onDelete,
 }: Props) => {
   const checkboxRef = useRef<HTMLInputElement>(null);
 
@@ -47,7 +49,7 @@ const TaskDisplay = ({
             </svg>
           )}
         </button>
-        <button className="task-display__btn">
+        <button onClick={() => onDelete(id)} className="task-display__btn">
           <svg className="task-display__icon">
             <use href="/icons.svg#trash-solid-full"></use>
           </svg>

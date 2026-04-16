@@ -8,6 +8,7 @@ interface Props {
   onEdit: (id: string) => void;
   onToggle: (id: string) => void;
   onCancel: () => void;
+  onDelete: (id: string) => void;
 }
 
 const TasksList = ({
@@ -17,6 +18,7 @@ const TasksList = ({
   editingId,
   onToggle,
   onCancel,
+  onDelete,
 }: Props) => {
   return (
     <ul className="tasks-list">
@@ -32,6 +34,7 @@ const TasksList = ({
             isCompleted={task.completed}
             onToggle={onToggle}
             onCancel={onCancel}
+            onDelete={onDelete}
           />
         );
       })}

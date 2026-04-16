@@ -10,6 +10,7 @@ interface Props {
   isCompleted: boolean;
   onToggle: (id: string) => void;
   onCancel: () => void;
+  onDelete: (id: string) => void;
 }
 
 const TaskItem = ({
@@ -21,6 +22,7 @@ const TaskItem = ({
   isCompleted,
   onToggle,
   onCancel,
+  onDelete,
 }: Props) => {
   return (
     <li className="task-item">
@@ -31,6 +33,7 @@ const TaskItem = ({
           id={id}
           isCompleted={isCompleted}
           onToggle={onToggle}
+          onDelete={onDelete}
         />
       )}
       {isEditing && (
