@@ -12,7 +12,10 @@ const TaskEditForm = ({ inputVal, id, onDone, onCancel }: Props) => {
 
   const handleSubmit = (e: React.SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
-    onDone(taskValue, id);
+
+    const newVal = taskValue.trim();
+    if (!newVal) return;
+    onDone(newVal, id);
   };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {

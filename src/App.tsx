@@ -117,6 +117,27 @@ function App() {
     saveTasks(updatedTasks);
   };
 
+  const clearTasks = (filter: Filter) => {
+    let updatedTasks: Task[] = [];
+
+    if (filter === "all") {
+      updatedTasks = [];
+    } else if (filter === "pending") {
+      updatedTasks = tasks.filter((t) => t.completed);
+    } else {
+      updatedTasks = tasks.filter((t) => !t.completed);
+    }
+
+    setTasks(updatedTasks);
+    saveTasks(updatedTasks);
+  };
+
+  function handleClearTasks() {
+    if (confirm(`Clear ${currentFilter} tasks?`)) {
+      clearTasks(currentFilter);
+    }
+  }
+
   return (
     <main className="app">
       <h1 className="title">
@@ -142,7 +163,9 @@ function App() {
             />
           ))}
         </div>
-        <button className="clear-button">Clear All</button>
+        <button onClick={handleClearTasks} className="clear-button">
+          Clear All
+        </button>
       </div>
       <TasksList
         editingId={editingId}
